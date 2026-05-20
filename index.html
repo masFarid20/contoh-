@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <hr />
+    <a href="lihat_transaksi.php" target="_blank">🔎 Lihat Riwayat Transaksi</a>
+    <title>Kasir - Ayam Geprek Bae</title>
+  </head>
+  <body>
+    <header>
+      <h2>AYAM GEPREK BAE</h2>
+      <div id="tanggalWaktu">Memuat...</div>
+    </header>
+
+    <div class="container">
+      <div class="menu">
+        <div class="item">
+          <img
+            src="https://via.placeholder.com/150x100?text=Soto+Ayam"
+            alt="Ayam Geprek Jumbo"
+          />
+          <p>Ayam Geprek Jumbo<br /><strong>Rp 15.000</strong></p>
+          <button onclick="tambahPesanan('Ayam Geprek Jumbo', 15000)">
+            + Tambah
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="https://via.placeholder.com/150x100?text=Ayam+Geprek"
+            alt="Ayam Geprek Biasa"
+          />
+          <p>Ayam Geprek Biasa<br /><strong>Rp 10.000</strong></p>
+          <button onclick="tambahPesanan('Ayam Geprek Biasa', 10000)">
+            + Tambah
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="https://via.placeholder.com/150x100?text=Ayam+Geprek"
+            alt="Ayam Dangkot"
+          />
+          <p>Ayam Dangkot<br /><strong>Rp 15.000</strong></p>
+          <button onclick="tambahPesanan('Ayam Dangkot', 15000)">
+            + Tambah
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="https://via.placeholder.com/150x100?text=Ayam+Geprek"
+            alt="Ayam Geprek"
+          />
+          <p>Nasi Telur<br /><strong>Rp 10.000</strong></p>
+          <button onclick="tambahPesanan('Nasi Telur', 10000)">+ Tambah</button>
+        </div>
+        <div class="item">
+          <img
+            src="https://via.placeholder.com/150x100?text=Ayam+Geprek"
+            alt="Sayuran"
+          />
+          <p>Sayuran<br /><strong>Rp 5.000</strong></p>
+          <button onclick="tambahPesanan('Sayuran', 5000)">+ Tambah</button>
+        </div>
+        <div class="item">
+          <img
+            src="https://via.placeholder.com/150x100?text=Ayam+Geprek"
+            alt="Gorengan"
+          />
+          <p>Gorengan<br /><strong>Rp 5.000</strong></p>
+          <button onclick="tambahPesanan('Gorengan', 5000)">+ Tambah</button>
+        </div>
+        <div class="item">
+          <img
+            src="https://via.placeholder.com/150x100?text=Es+Teh"
+            alt="Es Teh"
+          />
+          <p>Es Teh<br /><strong>Rp 5.000</strong></p>
+          <button onclick="tambahPesanan('Es Teh', 5000)">+ Tambah</button>
+        </div>
+        <div class="item">
+          <img
+            src="https://via.placeholder.com/150x100?text=Es+Teh"
+            alt="Es Nutrisari"
+          />
+          <p>Es Nutrisari<br /><strong>Rp 5.000</strong></p>
+          <button onclick="tambahPesanan('Es Nutrisari', 5000)">
+            + Tambah
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="https://via.placeholder.com/150x100?text=Ayam+Geprek"
+            alt="Ayam Geprek"
+          />
+          <p>Biaya Tambahan<br /><strong>Rp 5.000</strong></p>
+          <button onclick="tambahPesanan('Ayam Geprek', 20000)">
+            + Tambah
+          </button>
+        </div>
+      </div>
+
+      <div class="summary">
+        <h3>🧾 Ringkasan Pesanan</h3>
+        <div id="daftarPesanan"></div>
+        <hr />
+        <p>
+          <strong>Total: Rp <span id="totalHarga">0</span></strong>
+        </p>
+        <button onclick="bayar()">Bayar Sekarang</button>
+        <button
+          style="background: #ccc; color: #333; margin-top: 4px"
+          onclick="resetPesanan()"
+        >
+          Batal
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const pesanan = {};
+
+      function tambahPesanan(nama, harga) {
+        if (pesanan[nama]) {
+          pesanan[nama].jumlah++;
+        } else {
+          pesanan[nama] = { harga: harga, jumlah: 1 };
+        }
+        tampilkanPesanan();
+      }
+
+      function hapusSatu(nama) {
+        if (pesanan[nama]) {
+          pesanan[nama].jumlah--;
+          if (pesanan[nama].jumlah <= 0) delete pesanan[nama];
+        }
+        tampilkanPesanan();
+      }
+
+      function tampilkanPesanan() {
+        const daftar = document.getElementById("daftarPesanan");
+        daftar.innerHTML = "";
+        let total = 0;
+
+        for (const nama in pesanan) {
+          const item = pesanan[nama];
+          const subtotal = item.harga * item.jumlah;
+          total += subtotal;
+
+          const div = document.createElement("div");
+          div.className = "item";
+          div.innerHTML = `${item.jumlah}x ${nama} - Rp ${subtotal} <button class='hapus-btn' onclick=\"hapusSatu('${nama}')\">Hapus</button>`;
+          daftar.appendChild(div);
+        }
+
+        document.getElementById("totalHarga").textContent = total;
+      }
+
+      function resetPesanan() {
+        for (const nama in pesanan) delete pesanan[nama];
+        tampilkanPesanan();
+      }
+
+      function bayar() {
+        const waktu = new Date();
+        const tanggalWaktu = waktu.toISOString().slice(0, 19).replace("T", " ");
+
+        let daftarItem = "";
+        let total = 0;
+
+        for (const nama in pesanan) {
+          const item = pesanan[nama];
+          const subtotal = item.harga * item.jumlah;
+          daftarItem += `${item.jumlah}x ${nama}\n`;
+          total += subtotal;
+        }
+
+        if (total === 0) {
+          alert("Belum ada pesanan.");
+          return;
+        }
+
+        // Kirim data ke PHP
+        fetch("simpan_transaksi.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tanggal_waktu: tanggalWaktu,
+            daftar_pesanan: daftarItem,
+            total: total,
+          }),
+        }).then((res) => {
+          if (res.status === "sukses") {
+            alert("Transaksi berhasil disimpan ke database!");
+            resetPesanan();
+            window.location.href = "hasil_transaksi.php"; // 👈 Arahkan ke halaman hasil
+          } else {
+            alert("Gagal menyimpan transaksi: " + res.error);
+          }
+        });
+      }
+
+      function updateTanggalWaktu() {
+        const sekarang = new Date();
+        const tanggal = sekarang.toLocaleDateString("id-ID", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+        const waktu = sekarang.toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+        document.getElementById(
+          "tanggalWaktu"
+        ).textContent = `${tanggal} | ${waktu}`;
+      }
+
+      updateTanggalWaktu();
+      setInterval(updateTanggalWaktu, 1000);
+    </script>
+  </body>
+</html>
